@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LiveFrame Studio - Ultimate</title>
+    <title>LiveFrame Studio - Video Pro</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,64 +16,23 @@
         ::-webkit-scrollbar-thumb:hover { background: #6b7280; }
 
         input[type="file"] { display: none; }
-
-        /* 数字输入框去除箭头 */
-        input[type=number]::-webkit-inner-spin-button, 
-        input[type=number]::-webkit-outer-spin-button { 
-            -webkit-appearance: none; 
-            margin: 0; 
-        }
         input[type=number] { -moz-appearance: textfield; }
+        input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 
-        input[type=range] {
-            -webkit-appearance: none;
-            background: transparent;
-            width: 100%;
-            cursor: pointer;
-        }
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 16px;
-            width: 16px;
-            border-radius: 50%;
-            background: #3b82f6;
-            margin-top: -6px; 
-            box-shadow: 0 0 0 2px #1f2937;
-            transition: transform 0.1s;
-        }
-        input[type=range]::-webkit-slider-thumb:hover {
-            transform: scale(1.2);
-        }
-        input[type=range]::-webkit-slider-runnable-track {
-            width: 100%;
-            height: 4px;
-            background: #4b5563;
-            border-radius: 2px;
-        }
+        input[type=range] { -webkit-appearance: none; background: transparent; width: 100%; cursor: pointer; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%; background: #3b82f6; margin-top: -6px; box-shadow: 0 0 0 2px #1f2937; transition: transform 0.1s; }
+        input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; background: #4b5563; border-radius: 2px; }
 
         .media-content {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            max-width: none !important;
-            max-height: none !important;
-            transform-origin: center center;
-            will-change: transform;
-            pointer-events: none; 
+            position: absolute; left: 50%; top: 50%;
+            max-width: none !important; max-height: none !important;
+            transform-origin: center center; will-change: transform; pointer-events: none; 
         }
 
-        .noise-bg {
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-            opacity: 0.03;
-            pointer-events: none;
-        }
-        
         .checkerboard {
-            background-image:
-                linear-gradient(45deg, #2d3748 25%, transparent 25%),
-                linear-gradient(-45deg, #2d3748 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, #2d3748 75%),
-                linear-gradient(-45deg, transparent 75%, #2d3748 75%);
+            background-color: #111827;
+            background-image: linear-gradient(45deg, #1f2937 25%, transparent 25%), linear-gradient(-45deg, #1f2937 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1f2937 75%), linear-gradient(-45deg, transparent 75%, #1f2937 75%);
             background-size: 20px 20px;
             background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
         }
@@ -82,39 +41,34 @@
         .cursor-grabbing { cursor: grabbing; }
         .interactive-area:hover { outline: 1px solid rgba(59, 130, 246, 0.3); }
         
-        /* 比例按钮网格 */
-        .ratio-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.5rem;
-        }
-        .ratio-btn {
-            padding: 0.25rem;
-            font-size: 0.65rem;
-            border-radius: 0.25rem;
-            border: 1px solid #4b5563;
-            color: #9ca3af;
-            transition: all 0.2s;
-            text-align: center;
-        }
+        .ratio-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+        .ratio-btn { padding: 0.25rem; font-size: 0.65rem; border-radius: 0.25rem; border: 1px solid #4b5563; color: #9ca3af; transition: all 0.2s; text-align: center; }
         .ratio-btn:hover { border-color: #9ca3af; color: white; }
         .ratio-btn.active { background-color: #2563eb; border-color: #2563eb; color: white; }
+
+        .crop-overlay {
+            box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6); 
+            outline: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        #canvasContainer { overflow: visible !important; }
+        #workspace { overflow: hidden; }
     </style>
 </head>
 <body class="bg-gray-900 text-white h-screen flex overflow-hidden selection:bg-blue-500 selection:text-white">
 
     <!-- 左侧控制栏 -->
-    <div class="w-80 bg-gray-800 border-r border-gray-700 flex flex-col z-20 shadow-xl shrink-0">
+    <div class="w-80 bg-gray-800 border-r border-gray-700 flex flex-col z-50 shadow-xl shrink-0">
         <div class="p-6 border-b border-gray-700">
             <h1 class="text-2xl font-bold flex items-center gap-2 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
                 <i class="fa-solid fa-layer-group text-blue-400"></i>
                 LiveFrame
             </h1>
-            <p class="text-xs text-gray-400 mt-1">Pro Studio</p>
+            <p class="text-xs text-gray-400 mt-1">Video Pro</p>
         </div>
 
         <div class="flex-1 overflow-y-auto p-6 space-y-8 custom-scrollbar">
-            <!-- 1. 素材上传 -->
+            <!-- 1. 素材 -->
             <div class="space-y-4">
                 <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-2">
                     <i class="fa-solid fa-cloud-arrow-up"></i> 核心素材
@@ -128,8 +82,8 @@
                         </div>
                     </label>
                     <label class="flex flex-col items-center justify-center h-12 border border-gray-600 rounded-lg hover:bg-gray-700 transition cursor-pointer">
-                        <input type="file" id="bgInput" accept="image/*">
-                        <span class="text-xs text-gray-400 flex items-center gap-2"><i class="fa-regular fa-image"></i> 更换背景图</span>
+                        <input type="file" id="bgInput" accept="image/*,video/*">
+                        <span class="text-xs text-gray-400 flex items-center gap-2"><i class="fa-regular fa-image"></i> 更换背景 (图/视频)</span>
                     </label>
                 </div>
                 <div class="flex items-center justify-between bg-gray-700/30 p-2 rounded-lg">
@@ -141,7 +95,7 @@
                 </div>
             </div>
 
-            <!-- 2. 位置变换 -->
+            <!-- 2. 位置 -->
             <div class="space-y-4">
                 <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-2">
                     <i class="fa-solid fa-arrows-up-down-left-right"></i> 位置调整
@@ -155,128 +109,92 @@
                     <div class="space-y-1">
                         <div class="flex justify-between items-center text-xs text-gray-400">
                             <span>缩放</span>
-                            <div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600">
-                                <input type="number" id="scaleInput" step="0.01" min="0.1" max="5" class="w-14 bg-transparent text-right text-white focus:outline-none" value="1.0">
-                                <span class="ml-1 text-gray-500">x</span>
-                            </div>
+                            <div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600"><input type="number" id="scaleInput" step="0.01" min="0.1" max="5" class="w-14 bg-transparent text-right text-white focus:outline-none" value="1.0"><span class="ml-1 text-gray-500">x</span></div>
                         </div>
                         <input type="range" id="scaleRange" min="0.5" max="3.0" step="0.01" value="1.0" class="w-full">
                     </div>
                     <div class="space-y-1">
                         <div class="flex justify-between items-center text-xs text-gray-400">
                             <span>水平移动</span>
-                            <div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600">
-                                <input type="number" id="xInput" class="w-14 bg-transparent text-right text-white focus:outline-none" value="0">
-                                <span class="ml-1 text-gray-500">%</span>
-                            </div>
+                            <div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600"><input type="number" id="xInput" class="w-14 bg-transparent text-right text-white focus:outline-none" value="0"><span class="ml-1 text-gray-500">%</span></div>
                         </div>
                         <input type="range" id="xRange" min="-100" max="100" step="1" value="0" class="w-full">
                     </div>
                     <div class="space-y-1">
                         <div class="flex justify-between items-center text-xs text-gray-400">
                             <span>垂直移动</span>
-                            <div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600">
-                                <input type="number" id="yInput" class="w-14 bg-transparent text-right text-white focus:outline-none" value="0">
-                                <span class="ml-1 text-gray-500">%</span>
-                            </div>
+                            <div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600"><input type="number" id="yInput" class="w-14 bg-transparent text-right text-white focus:outline-none" value="0"><span class="ml-1 text-gray-500">%</span></div>
                         </div>
                         <input type="range" id="yRange" min="-100" max="100" step="1" value="0" class="w-full">
                     </div>
                     <button id="resetTransformBtn" class="w-full text-[10px] text-gray-500 hover:text-white py-1.5 border border-gray-600/50 rounded hover:bg-gray-700 transition">重置位置</button>
                 </div>
+                <p class="text-[10px] text-gray-500 text-center italic">提示：直接拖动画面中的图片或背景即可移动</p>
             </div>
 
-            <!-- 3. 画布轮廓 -->
+            <!-- 3. 画布 -->
             <div class="space-y-4">
                 <div class="flex items-center justify-between">
                     <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-2">
-                        <i class="fa-regular fa-square"></i> 画布轮廓
+                        <i class="fa-regular fa-square"></i> 裁剪视图
                     </h3>
                     <div class="flex items-center gap-2">
-                        <input type="color" id="canvasShadowColor" class="w-5 h-5 rounded overflow-hidden border-0 p-0 cursor-pointer bg-transparent" value="#ffffff">
+                        <span class="text-[10px] text-gray-500">外部颜色</span>
+                        <input type="color" id="canvasShadowColor" class="w-5 h-5 rounded overflow-hidden border-0 p-0 cursor-pointer bg-transparent" value="#000000">
                     </div>
                 </div>
                 <div class="space-y-1 p-3 bg-gray-700/20 rounded-lg border border-gray-700/50">
                     <div class="flex justify-between items-center text-xs text-gray-400">
-                        <span>轮廓透明度</span>
-                        <div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600">
-                            <input type="number" id="canvasShadowOpacityInput" class="w-10 bg-transparent text-right text-white focus:outline-none" value="20">
-                            <span class="ml-1 text-gray-500">%</span>
-                        </div>
+                        <span>外部压暗程度</span>
+                        <div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600"><input type="number" id="canvasShadowOpacityInput" class="w-10 bg-transparent text-right text-white focus:outline-none" value="60"><span class="ml-1 text-gray-500">%</span></div>
                     </div>
-                    <input type="range" id="canvasShadowOpacity" min="0" max="100" value="20" class="w-full">
+                    <input type="range" id="canvasShadowOpacity" min="0" max="100" value="60" class="w-full">
                 </div>
             </div>
 
-            <!-- 4. 画框样式 -->
+            <!-- 4. 画框 -->
             <div class="space-y-5">
                 <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-2">
                     <i class="fa-solid fa-sliders"></i> 画框样式
                 </h3>
                 
-                <!-- 画布比例 -->
                 <div class="space-y-2">
                     <span class="text-xs text-gray-400">画布比例 (整体)</span>
-                    <div class="ratio-grid" id="canvasRatioGroup">
-                        <!-- JS 生成 -->
-                    </div>
-                    <!-- 自定义画布输入框 -->
+                    <div class="ratio-grid" id="canvasRatioGroup"></div>
                     <div id="canvasCustomInput" class="hidden flex items-center gap-2 mt-2 bg-gray-700/30 p-2 rounded">
-                        <span class="text-[10px] text-gray-400">宽:</span>
-                        <input type="number" id="customCanvasW" class="w-full bg-gray-800 border border-gray-600 rounded px-1 text-xs text-white" value="16">
-                        <span class="text-[10px] text-gray-400">高:</span>
-                        <input type="number" id="customCanvasH" class="w-full bg-gray-800 border border-gray-600 rounded px-1 text-xs text-white" value="9">
+                        <span class="text-[10px] text-gray-400">宽:</span><input type="number" id="customCanvasW" class="w-full bg-gray-800 border border-gray-600 rounded px-1 text-xs text-white" value="16">
+                        <span class="text-[10px] text-gray-400">高:</span><input type="number" id="customCanvasH" class="w-full bg-gray-800 border border-gray-600 rounded px-1 text-xs text-white" value="9">
                     </div>
                 </div>
 
-                <!-- 相框比例 -->
                 <div class="space-y-2">
                     <span class="text-xs text-gray-400">相框形状 (内容)</span>
-                    <div class="ratio-grid" id="frameRatioGroup">
-                        <!-- JS 生成 -->
-                    </div>
-                    <!-- 自定义相框输入框 -->
+                    <div class="ratio-grid" id="frameRatioGroup"></div>
                     <div id="frameCustomInput" class="hidden flex items-center gap-2 mt-2 bg-gray-700/30 p-2 rounded">
-                        <span class="text-[10px] text-gray-400">宽:</span>
-                        <input type="number" id="customFrameW" class="w-full bg-gray-800 border border-gray-600 rounded px-1 text-xs text-white" value="4">
-                        <span class="text-[10px] text-gray-400">高:</span>
-                        <input type="number" id="customFrameH" class="w-full bg-gray-800 border border-gray-600 rounded px-1 text-xs text-white" value="5">
+                        <span class="text-[10px] text-gray-400">宽:</span><input type="number" id="customFrameW" class="w-full bg-gray-800 border border-gray-600 rounded px-1 text-xs text-white" value="4">
+                        <span class="text-[10px] text-gray-400">高:</span><input type="number" id="customFrameH" class="w-full bg-gray-800 border border-gray-600 rounded px-1 text-xs text-white" value="5">
                     </div>
                 </div>
                 
-                <!-- 基础参数 -->
                 <div class="space-y-4">
                     <div class="space-y-1">
-                        <div class="flex justify-between items-center text-xs text-gray-400">
-                            <span>相框宽度</span>
-                            <div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600"><input type="number" id="widthInput" class="w-12 bg-transparent text-right text-white focus:outline-none" value="20"><span class="ml-1 text-gray-500">px</span></div>
-                        </div>
+                        <div class="flex justify-between items-center text-xs text-gray-400"><span>相框宽度</span><div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600"><input type="number" id="widthInput" class="w-12 bg-transparent text-right text-white focus:outline-none" value="20"><span class="ml-1 text-gray-500">px</span></div></div>
                         <input type="range" id="widthRange" min="0" max="100" value="20" class="w-full">
                     </div>
                     <div class="space-y-1">
-                        <div class="flex justify-between items-center text-xs text-gray-400">
-                            <span>画面留白</span>
-                            <div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600"><input type="number" id="paddingInput" class="w-12 bg-transparent text-right text-white focus:outline-none" value="40"><span class="ml-1 text-gray-500">px</span></div>
-                        </div>
+                        <div class="flex justify-between items-center text-xs text-gray-400"><span>画面留白</span><div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600"><input type="number" id="paddingInput" class="w-12 bg-transparent text-right text-white focus:outline-none" value="40"><span class="ml-1 text-gray-500">px</span></div></div>
                         <input type="range" id="paddingRange" min="0" max="150" value="40" class="w-full">
                     </div>
                     <div class="space-y-1">
-                        <div class="flex justify-between items-center text-xs text-gray-400">
-                            <span>外框圆角</span>
-                            <div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600"><input type="number" id="radiusInput" class="w-12 bg-transparent text-right text-white focus:outline-none" value="0"><span class="ml-1 text-gray-500">px</span></div>
-                        </div>
+                        <div class="flex justify-between items-center text-xs text-gray-400"><span>外框圆角</span><div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600"><input type="number" id="radiusInput" class="w-12 bg-transparent text-right text-white focus:outline-none" value="0"><span class="ml-1 text-gray-500">px</span></div></div>
                         <input type="range" id="radiusRange" min="0" max="100" value="0" class="w-full">
                     </div>
                     <div class="space-y-1">
-                        <div class="flex justify-between items-center text-xs text-gray-400">
-                            <span>图片圆角 (内)</span>
-                            <div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600"><input type="number" id="innerRadiusInput" class="w-12 bg-transparent text-right text-white focus:outline-none" value="0"><span class="ml-1 text-gray-500">px</span></div>
-                        </div>
+                        <div class="flex justify-between items-center text-xs text-gray-400"><span>图片圆角 (内)</span><div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600"><input type="number" id="innerRadiusInput" class="w-12 bg-transparent text-right text-white focus:outline-none" value="0"><span class="ml-1 text-gray-500">px</span></div></div>
                         <input type="range" id="innerRadiusRange" min="0" max="100" value="0" class="w-full">
                     </div>
                 </div>
 
-                <!-- 材质与颜色 -->
                 <div class="space-y-3 pt-2 border-t border-gray-700">
                     <div class="flex justify-between items-center">
                         <span class="text-xs text-gray-400">画框颜色</span>
@@ -285,10 +203,7 @@
                         </div>
                     </div>
                     <div class="space-y-1">
-                        <div class="flex justify-between items-center text-xs text-gray-400">
-                            <span>画框透明度</span>
-                            <div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600"><input type="number" id="frameOpacityInput" class="w-10 bg-transparent text-right text-white focus:outline-none" value="100"><span class="ml-1 text-gray-500">%</span></div>
-                        </div>
+                        <div class="flex justify-between items-center text-xs text-gray-400"><span>画框透明度</span><div class="flex items-center bg-gray-800 rounded px-1 border border-gray-600"><input type="number" id="frameOpacityInput" class="w-10 bg-transparent text-right text-white focus:outline-none" value="100"><span class="ml-1 text-gray-500">%</span></div></div>
                         <input type="range" id="frameOpacity" min="0" max="100" value="100" class="w-full">
                     </div>
                     <div class="flex items-center justify-between">
@@ -309,22 +224,36 @@
             </div>
         </div>
 
-        <div class="p-6 border-t border-gray-700 bg-gray-800">
-            <button id="downloadBtn" class="w-full py-3 rounded-lg font-bold flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled>
-                <i class="fa-solid fa-download"></i> 导出图片
+        <!-- 导出按钮区 -->
+        <div class="p-4 border-t border-gray-700 bg-gray-800 grid grid-cols-2 gap-3">
+            <button id="downloadBtn" class="py-3 rounded-lg font-bold flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed text-xs" disabled>
+                <i class="fa-regular fa-image"></i> 导出图片
+            </button>
+            <button id="downloadVideoBtn" class="py-3 rounded-lg font-bold flex items-center justify-center gap-2 bg-gray-800 hover:bg-gray-700 text-white shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed text-xs" disabled>
+                <i class="fa-solid fa-video"></i> 导出视频
             </button>
         </div>
     </div>
 
-    <!-- 右侧预览区 -->
+    <!-- 右侧预览区 (支持拖拽) -->
     <div class="flex-1 bg-black flex items-center justify-center relative overflow-hidden checkerboard cursor-grab active:cursor-grabbing" id="workspace">
-        <div id="previewBackground" class="interactive-area absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
-            <div class="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-900"></div>
-            <div class="noise-bg absolute inset-0 w-full h-full"></div>
-        </div>
-        <div id="canvasContainer" class="relative z-10 bg-transparent transition-all duration-300 overflow-hidden pointer-events-none">
-            <div id="paddingContainer" class="w-full h-full flex items-center justify-center transition-all duration-300 box-border">
+        
+        <!-- 画布容器 - 这是实际导出的区域基准 -->
+        <div id="canvasLocator" class="relative z-10 transition-all duration-300">
+            
+            <!-- 1. 背景层 -->
+            <div id="bgLayer" class="absolute left-0 top-0 w-full h-full z-0 overflow-visible pointer-events-none">
+                <!-- JS 插入 img/video -->
+            </div>
+
+            <!-- 2. 蒙版层 -->
+            <div id="cropOverlay" class="crop-overlay absolute inset-0 w-full h-full pointer-events-none transition-all duration-300"></div>
+
+            <!-- 3. 内容层 -->
+            <div id="frameContainer" class="absolute inset-0 w-full h-full z-20 flex items-center justify-center pointer-events-none">
+                <!-- 相框 -->
                 <div id="frame" class="transition-all duration-300 shadow-xl relative flex items-center justify-center overflow-hidden flex-shrink-0 backdrop-blur-none border border-white/10 pointer-events-auto">
+                    <!-- 媒体遮罩 -->
                     <div id="mediaMask" class="interactive-area relative overflow-hidden bg-black/20 w-full h-full flex items-center justify-center cursor-grab active:cursor-grabbing">
                         <div class="flex flex-col items-center justify-center text-gray-500 pointer-events-none" id="placeholderIcon">
                             <i class="fa-regular fa-image text-4xl mb-2 opacity-50"></i><span class="text-xs">等待上传</span>
@@ -333,24 +262,25 @@
                 </div>
             </div>
         </div>
+        
         <canvas id="exportCanvas" class="hidden"></canvas>
     </div>
 
     <script>
+    document.addEventListener('DOMContentLoaded', () => {
         const state = {
-            mainUrl: null, mainType: null,
-            bgUrl: null, useBlurBg: true, activeLayer: 'main',
+            mainUrl: null, mainType: null, mainDuration: 0,
+            bgUrl: null, bgType: null, bgDuration: 0, 
+            useBlurBg: true, activeLayer: 'main',
             aspectRatio: 'original', contentRatio: 'original',
             frameWidth: 20, frameColor: '#ffffff', frameOpacity: 100, glassEffect: false,
             padding: 40, radius: 0, imageRadius: 0, shadow: true,
-            canvasShadowColor: '#ffffff', canvasShadowOpacity: 20,
+            canvasShadowColor: '#000000', canvasShadowOpacity: 60,
             mainTransform: { scale: 1.0, x: 0, y: 0 },
             bgTransform: { scale: 1.0, x: 0, y: 0 },
             mediaWidth: 1, mediaHeight: 1,
-            bgImageWidth: 1, bgImageHeight: 1, // Store BG natural size
-            // 自定义比例数据
-            customCanvas: { w: 16, h: 9 },
-            customFrame: { w: 4, h: 5 }
+            bgImageWidth: 1, bgImageHeight: 1,
+            customCanvas: { w: 16, h: 9 }, customFrame: { w: 4, h: 5 }
         };
 
         const els = {
@@ -366,50 +296,61 @@
             canvasShadowOpacityRange: document.getElementById('canvasShadowOpacity'), canvasShadowOpacityInput: document.getElementById('canvasShadowOpacityInput'),
             glassToggle: document.getElementById('glassToggle'), canvasShadowColorPicker: document.getElementById('canvasShadowColor'),
             resetBtn: document.getElementById('resetTransformBtn'), layerMainBtn: document.getElementById('layerMainBtn'), layerBgBtn: document.getElementById('layerBgBtn'),
-            colorPicker: document.getElementById('colorPicker'), shadowToggle: document.getElementById('shadowToggle'), downloadBtn: document.getElementById('downloadBtn'),
-            workspace: document.getElementById('workspace'), canvasContainer: document.getElementById('canvasContainer'), 
-            paddingContainer: document.getElementById('paddingContainer'), frame: document.getElementById('frame'), 
-            mediaMask: document.getElementById('mediaMask'), previewBackground: document.getElementById('previewBackground'), 
+            colorPicker: document.getElementById('colorPicker'), shadowToggle: document.getElementById('shadowToggle'), 
+            downloadBtn: document.getElementById('downloadBtn'), downloadVideoBtn: document.getElementById('downloadVideoBtn'),
+            workspace: document.getElementById('workspace'), 
+            canvasLocator: document.getElementById('canvasLocator'), 
+            bgLayer: document.getElementById('bgLayer'),
+            cropOverlay: document.getElementById('cropOverlay'),
+            frameContainer: document.getElementById('frameContainer'),
+            frame: document.getElementById('frame'), 
+            mediaMask: document.getElementById('mediaMask'), 
             placeholderIcon: document.getElementById('placeholderIcon'), canvasRatioGroup: document.getElementById('canvasRatioGroup'), 
             frameRatioGroup: document.getElementById('frameRatioGroup'),
             canvasCustomInput: document.getElementById('canvasCustomInput'), customCanvasW: document.getElementById('customCanvasW'), customCanvasH: document.getElementById('customCanvasH'),
             frameCustomInput: document.getElementById('frameCustomInput'), customFrameW: document.getElementById('customFrameW'), customFrameH: document.getElementById('customFrameH'),
         };
 
-        // --- Dragging Logic ---
+        if (!els.workspace || !els.canvasLocator) return;
+
+        // --- Dragging ---
         let isDraggingBg = false, isDraggingMain = false;
         let startX, startY, initialX, initialY;
 
         els.workspace.addEventListener('mousedown', (e) => {
             if (e.target.closest('#mediaMask')) return;
-            isDraggingBg = true;
-            startX = e.clientX; startY = e.clientY;
-            initialX = state.bgTransform.x; initialY = state.bgTransform.y;
+            isDraggingBg = true; startX = e.clientX; startY = e.clientY; initialX = state.bgTransform.x; initialY = state.bgTransform.y;
             els.workspace.classList.remove('cursor-grab'); els.workspace.classList.add('cursor-grabbing');
             if (state.activeLayer !== 'bg') { state.activeLayer = 'bg'; updateTransformUI(); }
         });
 
         els.mediaMask.addEventListener('mousedown', (e) => {
-            e.stopPropagation();
-            if (!state.mainUrl) return;
-            isDraggingMain = true;
-            startX = e.clientX; startY = e.clientY;
-            initialX = state.mainTransform.x; initialY = state.mainTransform.y;
+            e.stopPropagation(); if (!state.mainUrl) return;
+            isDraggingMain = true; startX = e.clientX; startY = e.clientY; initialX = state.mainTransform.x; initialY = state.mainTransform.y;
             els.mediaMask.classList.remove('cursor-grab'); els.mediaMask.classList.add('cursor-grabbing');
             if (state.activeLayer !== 'main') { state.activeLayer = 'main'; updateTransformUI(); }
         });
 
         window.addEventListener('mousemove', (e) => {
             if (!isDraggingBg && !isDraggingMain) return;
-            const deltaX = e.clientX - startX;
-            const deltaY = e.clientY - startY;
+            const deltaX = e.clientX - startX; const deltaY = e.clientY - startY;
             const sensitivity = 0.2; 
-            const newX = initialX + (deltaX * sensitivity);
-            const newY = initialY + (deltaY * sensitivity);
+            const newX = initialX + (deltaX * sensitivity); const newY = initialY + (deltaY * sensitivity);
             const target = isDraggingBg ? state.bgTransform : state.mainTransform;
-            target.x = Math.max(-150, Math.min(150, newX));
-            target.y = Math.max(-150, Math.min(150, newY));
-            updateTransformUI(); render();
+            target.x = Math.max(-150, Math.min(150, newX)); target.y = Math.max(-150, Math.min(150, newY));
+            updateTransformUI(); 
+            
+            if (isDraggingMain) {
+                const el = els.mediaMask.querySelector('.media-content');
+                if (el) el.style.transform = `translate(-50%, -50%) scale(${state.mainTransform.scale}) translate(${state.mainTransform.x}%, ${state.mainTransform.y}%)`;
+            } else {
+                const el = els.bgLayer.querySelector('#bg-active-media'); // Use specific selector
+                if (el) {
+                    const useMain = state.useBlurBg && state.mainUrl;
+                    const baseScale = useMain ? 1.1 : 1.0;
+                    el.style.transform = `translate(-50%, -50%) scale(${state.bgTransform.scale * baseScale}) translate(${state.bgTransform.x}%, ${state.bgTransform.y}%)`;
+                }
+            }
         });
 
         window.addEventListener('mouseup', () => {
@@ -420,18 +361,13 @@
         // --- Core ---
         function getRatioValue(ratioStr, isCanvas = true) {
             if (ratioStr === 'original') return state.mediaWidth / state.mediaHeight;
-            if (ratioStr === 'custom') {
-                const dims = isCanvas ? state.customCanvas : state.customFrame;
-                return (dims.w && dims.h) ? (dims.w / dims.h) : 1;
-            }
+            if (ratioStr === 'custom') { const dims = isCanvas ? state.customCanvas : state.customFrame; return (dims.w && dims.h) ? (dims.w / dims.h) : 1; }
             const map = { '1:1': 1, '4:5': 0.8, '4:3': 1.333, '16:9': 1.777, '9:16': 0.5625 };
             return map[ratioStr] || 1;
         }
 
         function hexToRgba(hex, alpha) {
-            const r = parseInt(hex.slice(1, 3), 16);
-            const g = parseInt(hex.slice(3, 5), 16);
-            const b = parseInt(hex.slice(5, 7), 16);
+            const r = parseInt(hex.slice(1, 3), 16); const g = parseInt(hex.slice(3, 5), 16); const b = parseInt(hex.slice(5, 7), 16);
             return `rgba(${r}, ${g}, ${b}, ${alpha})`;
         }
 
@@ -439,17 +375,18 @@
         const LABELS = {'original': '原图', 'custom': '自定义'};
 
         function createRatioBtns(container, ratios, activeKey, onClick) {
+            if (!container) return;
             container.innerHTML = '';
             ratios.forEach(r => {
                 const btn = document.createElement('button');
                 btn.className = `ratio-btn ${activeKey === r ? 'active' : ''}`;
-                btn.textContent = LABELS[r] || r;
-                btn.onclick = () => onClick(r);
+                btn.textContent = LABELS[r] || r; btn.onclick = () => onClick(r);
                 container.appendChild(btn);
             });
         }
 
         function bindInput(slider, input, key, layerSpecific = false, callback = null) {
+            if (!slider || !input) return;
             slider.oninput = (e) => { const val = parseFloat(e.target.value); updateState(val); input.value = val; };
             input.oninput = (e) => { const val = parseFloat(e.target.value); if (!isNaN(val)) { updateState(val); slider.value = val; } };
             const updateState = (num) => {
@@ -461,19 +398,24 @@
 
         function updateTransformUI() {
             const t = state.activeLayer === 'main' ? state.mainTransform : state.bgTransform;
-            els.scaleRange.value = t.scale; els.scaleInput.value = t.scale.toFixed(2);
-            els.xRange.value = Math.round(t.x); els.xInput.value = Math.round(t.x);
-            els.yRange.value = Math.round(t.y); els.yInput.value = Math.round(t.y);
-            if (state.activeLayer === 'main') {
-                els.layerMainBtn.className = "flex-1 py-1.5 text-xs font-medium rounded-md transition-all bg-blue-500 text-white shadow";
-                els.layerBgBtn.className = "flex-1 py-1.5 text-xs font-medium rounded-md transition-all text-gray-400 hover:text-white";
-            } else {
-                els.layerBgBtn.className = "flex-1 py-1.5 text-xs font-medium rounded-md transition-all bg-blue-500 text-white shadow";
-                els.layerMainBtn.className = "flex-1 py-1.5 text-xs font-medium rounded-md transition-all text-gray-400 hover:text-white";
+            if (els.scaleRange) els.scaleRange.value = t.scale; 
+            if (els.scaleInput) els.scaleInput.value = t.scale.toFixed(2);
+            if (els.xRange) els.xRange.value = Math.round(t.x); 
+            if (els.xInput) els.xInput.value = Math.round(t.x);
+            if (els.yRange) els.yRange.value = Math.round(t.y); 
+            if (els.yInput) els.yInput.value = Math.round(t.y);
+            
+            if (els.layerMainBtn && els.layerBgBtn) {
+                if (state.activeLayer === 'main') {
+                    els.layerMainBtn.className = "flex-1 py-1.5 text-xs font-medium rounded-md transition-all bg-blue-500 text-white shadow";
+                    els.layerBgBtn.className = "flex-1 py-1.5 text-xs font-medium rounded-md transition-all text-gray-400 hover:text-white";
+                } else {
+                    els.layerBgBtn.className = "flex-1 py-1.5 text-xs font-medium rounded-md transition-all bg-blue-500 text-white shadow";
+                    els.layerMainBtn.className = "flex-1 py-1.5 text-xs font-medium rounded-md transition-all text-gray-400 hover:text-white";
+                }
             }
         }
 
-        // Bindings
         bindInput(els.widthRange, els.widthInput, 'frameWidth');
         bindInput(els.paddingRange, els.paddingInput, 'padding');
         bindInput(els.radiusRange, els.radiusInput, 'radius');
@@ -484,29 +426,34 @@
         bindInput(els.xRange, els.xInput, 'x', true);
         bindInput(els.yRange, els.yInput, 'y', true);
 
-        // Custom Ratio Inputs
-        els.customCanvasW.oninput = (e) => { state.customCanvas.w = Number(e.target.value); render(); };
-        els.customCanvasH.oninput = (e) => { state.customCanvas.h = Number(e.target.value); render(); };
-        els.customFrameW.oninput = (e) => { state.customFrame.w = Number(e.target.value); render(); };
-        els.customFrameH.oninput = (e) => { state.customFrame.h = Number(e.target.value); render(); };
+        if (els.customCanvasW) els.customCanvasW.oninput = (e) => { state.customCanvas.w = Number(e.target.value); render(); };
+        if (els.customCanvasH) els.customCanvasH.oninput = (e) => { state.customCanvas.h = Number(e.target.value); render(); };
+        if (els.customFrameW) els.customFrameW.oninput = (e) => { state.customFrame.w = Number(e.target.value); render(); };
+        if (els.customFrameH) els.customFrameH.oninput = (e) => { state.customFrame.h = Number(e.target.value); render(); };
 
         function render() {
-            updateBackground();
             const wsWidth = els.workspace.clientWidth; const wsHeight = els.workspace.clientHeight;
-            const maxW = wsWidth * 0.9; const maxH = wsHeight * 0.9;
+            const maxW = wsWidth * 0.8; const maxH = wsHeight * 0.8; 
             const canvasRatio = getRatioValue(state.aspectRatio, true);
             let cvW, cvH;
             if (maxW / maxH > canvasRatio) { cvH = maxH; cvW = maxH * canvasRatio; } else { cvW = maxW; cvH = maxW / canvasRatio; }
-            els.canvasContainer.style.width = `${cvW}px`; els.canvasContainer.style.height = `${cvH}px`;
+            
+            els.canvasLocator.style.width = `${cvW}px`; 
+            els.canvasLocator.style.height = `${cvH}px`;
+            
+            updateBackground(cvW, cvH); 
+            
             const shadowRgba = hexToRgba(state.canvasShadowColor, state.canvasShadowOpacity / 100);
-            els.canvasContainer.style.boxShadow = `0 0 0 1px ${shadowRgba}, 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)`;
-            els.paddingContainer.style.padding = `${state.padding}px`;
+            els.cropOverlay.style.boxShadow = `0 0 0 9999px ${shadowRgba}`;
+            
+            els.frameContainer.style.padding = `${state.padding}px`;
             
             const availW = cvW - (state.padding * 2); const availH = cvH - (state.padding * 2);
             const safeW = Math.max(0, availW); const safeH = Math.max(0, availH);
             const frameRatio = getRatioValue(state.contentRatio, false);
             let frW, frH;
             if (safeW / safeH > frameRatio) { frH = safeH; frW = safeH * frameRatio; } else { frW = safeW; frH = safeW / frameRatio; }
+            
             els.frame.style.width = `${frW}px`; els.frame.style.height = `${frH}px`;
             els.frame.style.padding = `${state.frameWidth}px`;
             els.frame.style.backgroundColor = hexToRgba(state.frameColor, state.frameOpacity / 100);
@@ -525,172 +472,407 @@
                 const t = state.mainTransform;
                 mediaEl.style.transform = `translate(-50%, -50%) scale(${t.scale}) translate(${t.x}%, ${t.y}%)`;
             }
+            createRatioBtns(els.canvasRatioGroup, RATIOS, state.aspectRatio, (r) => { state.aspectRatio = r; els.canvasCustomInput.style.display = r === 'custom' ? 'flex' : 'none'; render(); });
+            createRatioBtns(els.frameRatioGroup, RATIOS, state.contentRatio, (r) => { state.contentRatio = r; els.frameCustomInput.style.display = r === 'custom' ? 'flex' : 'none'; render(); });
             
-            createRatioBtns(els.canvasRatioGroup, RATIOS, state.aspectRatio, (r) => { 
-                state.aspectRatio = r; 
-                els.canvasCustomInput.style.display = r === 'custom' ? 'flex' : 'none';
-                render(); 
-            });
-            createRatioBtns(els.frameRatioGroup, RATIOS, state.contentRatio, (r) => { 
-                state.contentRatio = r; 
-                els.frameCustomInput.style.display = r === 'custom' ? 'flex' : 'none';
-                render(); 
-            });
-            
-            els.downloadBtn.disabled = !state.mainUrl;
+            const hasMedia = state.mainUrl ? true : false;
+            if (els.downloadBtn) els.downloadBtn.disabled = !hasMedia;
+            if (els.downloadVideoBtn) els.downloadVideoBtn.disabled = !hasMedia;
         }
 
         window.addEventListener('resize', render);
 
-        function updateBackground() {
-            const container = els.previewBackground;
-            const contentDiv = document.createElement('div');
-            contentDiv.className = "w-full h-full relative overflow-hidden";
-            const base = document.createElement('div');
-            base.className = "absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-900";
-            contentDiv.appendChild(base);
-            let bgNode = null;
+        function updateBackground(containerW, containerH) {
+            const container = els.bgLayer;
+            if (!container) return;
+            if (!containerW) containerW = els.canvasLocator.clientWidth;
+            if (!containerH) containerH = els.canvasLocator.clientHeight;
+
+            // Ensure noise layer exists
+            let noise = container.querySelector('.noise-bg');
+            if (!noise) {
+                noise = document.createElement('div');
+                noise.className = "noise-bg absolute inset-0 w-full h-full z-10";
+                container.appendChild(noise);
+            }
+
             const t = state.bgTransform;
-            if (state.useBlurBg && state.mainUrl) {
-                if (state.mainType === 'video') { bgNode = document.createElement('video'); bgNode.src = state.mainUrl; bgNode.muted = true; bgNode.loop = true; bgNode.autoplay = true; bgNode.playsInline = true; } 
-                else { bgNode = document.createElement('img'); bgNode.src = state.mainUrl; }
-                bgNode.className = "w-full h-full object-cover opacity-60 filter blur-3xl scale-110 absolute inset-0";
-                bgNode.style.transform = `scale(${t.scale}) translate(${t.x}%, ${t.y}%)`;
-            } else if (state.bgUrl) {
-                bgNode = document.createElement('img'); bgNode.src = state.bgUrl;
-                // FIX: Manual Cover Logic for Background to avoid pre-crop
-                const containerRatio = container.clientWidth / container.clientHeight;
-                const imgRatio = state.bgImageWidth / state.bgImageHeight;
-                const isImgWider = imgRatio > containerRatio;
+            const useMain = state.useBlurBg && state.mainUrl;
+            const useBg = !state.useBlurBg && state.bgUrl;
+            
+            let srcUrl = null;
+            let srcW = 1, srcH = 1;
+            let isVideo = false;
+
+            if (useMain) {
+                srcUrl = state.mainUrl;
+                srcW = state.mediaWidth; srcH = state.mediaHeight;
+                isVideo = (state.mainType === 'video');
+            } else if (useBg) {
+                srcUrl = state.bgUrl;
+                srcW = state.bgImageWidth; srcH = state.bgImageHeight;
+                isVideo = (state.bgType === 'video');
+            }
+
+            // Remove default bg if exists (we might need to manage this better)
+            const existingDefault = container.querySelector('.default-bg');
+            if (srcUrl) {
+                if (existingDefault) existingDefault.remove();
+            } else {
+                // Add default bg if not exists
+                 if (!container.querySelector('.default-bg')) {
+                    const defaultBg = document.createElement('div');
+                    defaultBg.className = "default-bg absolute inset-0 bg-gray-900";
+                    container.insertBefore(defaultBg, noise);
+                 }
+                return;
+            }
+
+            // Check existing media to reuse it
+            let bgNode = container.querySelector('#bg-active-media');
+            let needCreate = true;
+
+            if (bgNode) {
+                const currentSrc = bgNode.getAttribute('data-src');
+                const currentTag = bgNode.tagName.toLowerCase();
+                const targetTag = isVideo ? 'video' : 'img';
                 
+                // Compare src and type. Blob URLs are stable for same file selection session usually.
+                if (currentSrc === srcUrl && currentTag === targetTag) {
+                    needCreate = false;
+                } else {
+                    bgNode.remove();
+                }
+            }
+
+            if (needCreate) {
+                if (isVideo) {
+                    bgNode = document.createElement('video');
+                    bgNode.src = srcUrl; 
+                    bgNode.muted = true; 
+                    bgNode.loop = true; 
+                    bgNode.autoplay = true; 
+                    bgNode.playsInline = true;
+                } else {
+                    bgNode = document.createElement('img');
+                    bgNode.src = srcUrl;
+                }
+                bgNode.id = 'bg-active-media';
+                bgNode.setAttribute('data-src', srcUrl);
                 bgNode.style.position = 'absolute';
                 bgNode.style.left = '50%';
                 bgNode.style.top = '50%';
-                bgNode.style.maxWidth = 'none'; bgNode.style.maxHeight = 'none';
+                bgNode.style.maxWidth = 'none'; 
+                bgNode.style.maxHeight = 'none';
                 
-                if (isImgWider) { bgNode.style.height = '100%'; bgNode.style.width = 'auto'; } 
-                else { bgNode.style.width = '100%'; bgNode.style.height = 'auto'; }
-                
-                bgNode.style.transform = `translate(-50%, -50%) scale(${t.scale}) translate(${t.x}%, ${t.y}%)`;
+                container.insertBefore(bgNode, noise);
             }
-            if (bgNode) contentDiv.appendChild(bgNode);
-            const noise = document.createElement('div');
-            noise.className = "noise-bg absolute inset-0 w-full h-full";
-            contentDiv.appendChild(noise);
-            container.innerHTML = '';
-            container.appendChild(contentDiv);
+
+            // Update styles only
+            if (bgNode) {
+                const containerRatio = containerW / containerH;
+                const imgRatio = srcW / srcH;
+                
+                if (imgRatio > containerRatio) { 
+                    bgNode.style.height = '100%'; bgNode.style.width = 'auto'; 
+                } else { 
+                    bgNode.style.width = '100%'; bgNode.style.height = 'auto'; 
+                }
+                
+                let transformStr;
+                if (useMain) {
+                    bgNode.style.filter = "blur(40px) brightness(0.8)";
+                    transformStr = `translate(-50%, -50%) scale(${t.scale * 1.1}) translate(${t.x}%, ${t.y}%)`;
+                } else {
+                    bgNode.style.filter = "none";
+                    transformStr = `translate(-50%, -50%) scale(${t.scale}) translate(${t.x}%, ${t.y}%)`;
+                }
+                
+                bgNode.style.transform = transformStr;
+            }
         }
 
         function setMainMedia(url, type) {
             state.mainUrl = url; state.mainType = type;
-            els.placeholderIcon.style.display = 'none';
+            if (els.placeholderIcon) els.placeholderIcon.style.display = 'none';
             const old = els.mediaMask.querySelector('.media-content'); if (old) old.remove();
             let el;
             if (type === 'video') {
                 el = document.createElement('video'); el.src = url; el.muted = true; el.loop = true; el.autoplay = true; el.playsInline = true;
-                el.onloadedmetadata = () => { state.mediaWidth = el.videoWidth; state.mediaHeight = el.videoHeight; render(); };
+                el.id = "previewMainMedia"; // ID for reference
+                el.onloadedmetadata = () => { 
+                    state.mediaWidth = el.videoWidth; 
+                    state.mediaHeight = el.videoHeight; 
+                    state.mainDuration = el.duration;
+                    render(); 
+                };
             } else {
                 el = document.createElement('img'); el.src = url;
-                el.onload = () => { state.mediaWidth = el.naturalWidth; state.mediaHeight = el.naturalHeight; render(); };
+                el.id = "previewMainMedia";
+                el.onload = () => { state.mediaWidth = el.naturalWidth; state.mediaHeight = el.naturalHeight; state.mainDuration = 0; render(); };
             }
             el.className = 'media-content'; els.mediaMask.appendChild(el); render();
         }
 
-        els.mainInput.onchange = (e) => { const f = e.target.files[0]; if(!f) return; const url = URL.createObjectURL(f); const type = f.type.startsWith('video')?'video':'image'; setMainMedia(url, type); state.mainTransform={scale:1,x:0,y:0}; updateTransformUI(); render(); };
+        if (els.mainInput) els.mainInput.onchange = (e) => { const f = e.target.files[0]; if(!f) return; const url = URL.createObjectURL(f); const type = f.type.startsWith('video')?'video':'image'; setMainMedia(url, type); state.mainTransform={scale:1,x:0,y:0}; updateTransformUI(); render(); };
         
-        els.bgInput.onchange = (e) => { 
+        if (els.bgInput) els.bgInput.onchange = (e) => { 
             const f = e.target.files[0]; if(!f) return; 
             state.bgUrl = URL.createObjectURL(f); 
-            // Load BG image to get dims for manual cover logic
-            const img = new Image();
-            img.src = state.bgUrl;
-            img.onload = () => {
-                state.bgImageWidth = img.naturalWidth;
-                state.bgImageHeight = img.naturalHeight;
-                state.useBlurBg = false; els.blurBgToggle.checked = false; 
-                state.bgTransform={scale:1,x:0,y:0}; 
-                updateTransformUI(); 
-                render(); 
-            };
+            const type = f.type.startsWith('video')?'video':'image';
+            state.bgType = type;
+            
+            if (type === 'video') {
+                const video = document.createElement('video');
+                video.src = state.bgUrl;
+                // Temporarily create to get metadata
+                video.onloadedmetadata = () => {
+                    state.bgImageWidth = video.videoWidth;
+                    state.bgImageHeight = video.videoHeight;
+                    state.bgDuration = video.duration;
+                    state.useBlurBg = false; els.blurBgToggle.checked = false; state.bgTransform={scale:1,x:0,y:0}; updateTransformUI(); render(); 
+                };
+            } else {
+                const img = new Image(); img.src = state.bgUrl;
+                img.onload = () => { 
+                    state.bgImageWidth = img.naturalWidth; state.bgImageHeight = img.naturalHeight; 
+                    state.bgDuration = 0;
+                    state.useBlurBg = false; els.blurBgToggle.checked = false; state.bgTransform={scale:1,x:0,y:0}; updateTransformUI(); render(); 
+                };
+            }
         };
-        
-        els.blurBgToggle.onchange = (e) => { state.useBlurBg = e.target.checked; render(); };
-        els.glassToggle.onchange = (e) => { state.glassEffect = e.target.checked; render(); };
-        els.canvasShadowColorPicker.oninput = (e) => { state.canvasShadowColor = e.target.value; render(); };
-        els.layerMainBtn.onclick = () => { state.activeLayer = 'main'; updateTransformUI(); };
-        els.layerBgBtn.onclick = () => { state.activeLayer = 'bg'; updateTransformUI(); };
-        els.resetBtn.onclick = () => { state.activeLayer === 'main' ? state.mainTransform = {scale:1,x:0,y:0} : state.bgTransform = {scale:1,x:0,y:0}; updateTransformUI(); render(); };
-        els.colorPicker.oninput = (e) => { state.frameColor = e.target.value; render(); };
-        els.shadowToggle.onchange = (e) => { state.shadow = e.target.checked; render(); };
+        if (els.blurBgToggle) els.blurBgToggle.onchange = (e) => { state.useBlurBg = e.target.checked; render(); };
+        if (els.glassToggle) els.glassToggle.onchange = (e) => { state.glassEffect = e.target.checked; render(); };
+        if (els.canvasShadowColorPicker) els.canvasShadowColorPicker.oninput = (e) => { state.canvasShadowColor = e.target.value; render(); };
+        if (els.layerMainBtn) els.layerMainBtn.onclick = () => { state.activeLayer = 'main'; updateTransformUI(); };
+        if (els.layerBgBtn) els.layerBgBtn.onclick = () => { state.activeLayer = 'bg'; updateTransformUI(); };
+        if (els.resetBtn) els.resetBtn.onclick = () => { state.activeLayer === 'main' ? state.mainTransform = {scale:1,x:0,y:0} : state.bgTransform = {scale:1,x:0,y:0}; updateTransformUI(); render(); };
+        if (els.colorPicker) els.colorPicker.oninput = (e) => { state.frameColor = e.target.value; render(); };
+        if (els.shadowToggle) els.shadowToggle.onchange = (e) => { state.shadow = e.target.checked; render(); };
 
-        els.downloadBtn.onclick = async () => {
-            if (!state.mainUrl) return;
-            const btn = els.downloadBtn; const originalText = btn.innerHTML;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 生成中...'; btn.disabled = true;
-            const canvas = document.getElementById('exportCanvas'); const ctx = canvas.getContext('2d');
-            const exportBaseSize = 1080;
-            const canvasRatio = getRatioValue(state.aspectRatio, true);
-            canvas.width = exportBaseSize; canvas.height = exportBaseSize / canvasRatio;
-            ctx.fillStyle = '#1a1a1a'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            const drawTransformedLayer = async (url, transform, isBlur, isVideo = false, vidEl = null) => {
-                let img; let iw, ih;
-                if (isVideo && vidEl) { img = vidEl; iw = vidEl.videoWidth; ih = vidEl.videoHeight; }
-                else { img = new Image(); img.src = url; await img.decode(); iw = img.width; ih = img.height; }
+        // Helper function to render a single frame to canvas context
+        const renderCanvasFrame = (ctx, width, height, scaleFactor, mainEl, bgEl) => {
+            // 1. Draw Background
+            if (bgEl) {
+                // Determine dimensions for BG based on cover logic (same as preview)
+                let bgW, bgH;
+                if (state.useBlurBg) { bgW = state.mediaWidth; bgH = state.mediaHeight; }
+                else { bgW = state.bgImageWidth; bgH = state.bgImageHeight; }
+                
+                const containerRatio = width / height;
+                const imgRatio = bgW / bgH;
+                
+                let renderBgW, renderBgH;
+                if (imgRatio > containerRatio) { renderBgH = height; renderBgW = renderBgH * imgRatio; }
+                else { renderBgW = width; renderBgH = renderBgW / imgRatio; }
+                
+                ctx.save();
+                ctx.translate(width/2, height/2);
+                
+                const t = state.bgTransform;
+                const isBlur = state.useBlurBg;
+                const s = isBlur ? t.scale * 1.1 : t.scale;
+                
                 if (isBlur) ctx.filter = 'blur(40px) brightness(0.8)';
-                const r = Math.max(canvas.width / iw, canvas.height / ih);
-                const cw = iw * r; const ch = ih * r;
-                ctx.save(); ctx.translate(canvas.width/2, canvas.height/2); ctx.scale(transform.scale, transform.scale);
-                ctx.translate((transform.x/100)*cw, (transform.y/100)*ch);
-                ctx.drawImage(img, -cw/2, -ch/2, cw, ch); ctx.restore(); ctx.filter = 'none';
-            };
+                
+                ctx.scale(s, s);
+                ctx.translate((t.x/100)*renderBgW, (t.y/100)*renderBgH);
+                
+                try {
+                    ctx.drawImage(bgEl, -renderBgW/2, -renderBgH/2, renderBgW, renderBgH);
+                } catch(e) {}
+                
+                ctx.restore();
+                ctx.filter = 'none';
+            }
 
-            if (state.useBlurBg && state.mainUrl) {
-                if (state.mainType === 'video') await drawTransformedLayer(null, state.bgTransform, true, true, els.mediaMask.querySelector('video'));
-                else await drawTransformedLayer(state.mainUrl, state.bgTransform, true);
-            } else if (state.bgUrl) await drawTransformedLayer(state.bgUrl, state.bgTransform, false);
-
-            const exportPadding = state.padding * (canvas.width / 400); 
-            const availW = canvas.width - (exportPadding * 2); const availH = canvas.height - (exportPadding * 2);
+            // 2. Draw Frame & Shadow
+            const exportPadding = state.padding * scaleFactor; 
+            const availW = width - (exportPadding * 2); const availH = height - (exportPadding * 2);
             const frameRatio = getRatioValue(state.contentRatio, false);
+            
             let drawW, drawH;
             if (frameRatio > availW / availH) { drawW = availW; drawH = availW / frameRatio; } else { drawH = availH; drawW = availH * frameRatio; }
-            const drawX = (canvas.width - drawW) / 2; const drawY = (canvas.height - drawH) / 2;
-            const exportFrameWidth = state.frameWidth * (canvas.width / 400);
-            const exportRadius = state.radius * (canvas.width / 400);
+            const drawX = (width - drawW) / 2; const drawY = (height - drawH) / 2;
+            
+            const exportFrameWidth = state.frameWidth * scaleFactor;
+            const exportRadius = state.radius * scaleFactor;
 
+            // Shadow
+            if (state.shadow) { 
+                ctx.save();
+                ctx.shadowColor = "rgba(0, 0, 0, 0.5)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20;
+                ctx.fillStyle = "rgba(0,0,0,0)";
+                ctx.beginPath();
+                ctx.roundRect(drawX, drawY, drawW, drawH, exportRadius);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Frame Background
             ctx.save();
-            if (state.shadow) { ctx.shadowColor = "rgba(0, 0, 0, 0.5)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20; }
             ctx.fillStyle = hexToRgba(state.frameColor, state.frameOpacity/100);
             ctx.beginPath();
-            ctx.roundRect(drawX-exportFrameWidth, drawY-exportFrameWidth, drawW+exportFrameWidth*2, drawH+exportFrameWidth*2, exportRadius); 
+            ctx.roundRect(drawX, drawY, drawW, drawH, exportRadius); 
             ctx.fill();
             ctx.restore();
             
-            ctx.save(); ctx.beginPath();
-            const exportInnerRadius = state.imageRadius * (canvas.width / 400);
-            ctx.roundRect(drawX, drawY, drawW, drawH, exportInnerRadius); ctx.clip();
+            // Clip Inner Content
+            ctx.save(); 
+            ctx.beginPath();
+            const exportInnerRadius = state.imageRadius * scaleFactor;
+            const contentX = drawX + exportFrameWidth;
+            const contentY = drawY + exportFrameWidth;
+            const contentW = Math.max(0, drawW - 2*exportFrameWidth);
+            const contentH = Math.max(0, drawH - 2*exportFrameWidth);
+            
+            ctx.roundRect(contentX, contentY, contentW, contentH, exportInnerRadius); 
+            ctx.clip();
 
-            let mainImg; let mw, mh;
-            if (state.mainType === 'video') { mainImg = els.mediaMask.querySelector('video'); mw = mainImg.videoWidth; mh = mainImg.videoHeight; }
-            else { mainImg = new Image(); mainImg.src = state.mainUrl; await mainImg.decode(); mw = mainImg.width; mh = mainImg.height; }
+            // Draw Main Image
+            if (mainEl) {
+                const imgRatio = state.mediaWidth / state.mediaHeight;
+                // Re-calculate inner box ratio for fitting
+                // Actually CSS logic uses frameRatio (outer) to decide scaling direction
+                // We keep using frameRatio to match Preview logic
+                
+                let renderW, renderH;
+                if (imgRatio > frameRatio) { 
+                    renderH = contentH; renderW = contentH * imgRatio; 
+                } else { 
+                    renderW = contentW; renderH = contentW / imgRatio; 
+                }
 
-            const boxRatio = drawW / drawH; const imgRatio = mw / mh;
-            let coverW, coverH;
-            if (imgRatio > boxRatio) { coverH = drawH; coverW = coverH * imgRatio; } else { coverW = drawW; coverH = coverW / imgRatio; }
-
-            const t = state.mainTransform;
-            ctx.translate(drawX + drawW/2, drawY + drawH/2);
-            ctx.scale(t.scale, t.scale);
-            ctx.translate((t.x/100)*coverW, (t.y/100)*coverH);
-            ctx.drawImage(mainImg, -coverW/2, -coverH/2, coverW, coverH);
+                const t = state.mainTransform;
+                const cx = contentX + contentW / 2;
+                const cy = contentY + contentH / 2;
+                
+                ctx.translate(cx, cy);
+                ctx.scale(t.scale, t.scale);
+                ctx.translate((t.x/100)*renderW, (t.y/100)*renderH);
+                
+                try {
+                    ctx.drawImage(mainEl, -renderW/2, -renderH/2, renderW, renderH);
+                } catch(e) {}
+            }
             ctx.restore();
+        };
+
+        if (els.downloadBtn) els.downloadBtn.onclick = async () => {
+            if (!state.mainUrl) return;
+            const btn = els.downloadBtn; const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 处理中...'; btn.disabled = true;
+            
+            const canvas = document.getElementById('exportCanvas'); 
+            const ctx = canvas.getContext('2d');
+            const exportBaseSize = 1080;
+            const canvasRatio = getRatioValue(state.aspectRatio, true);
+            canvas.width = exportBaseSize; canvas.height = exportBaseSize / canvasRatio;
+            
+            ctx.fillStyle = '#1a1a1a'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const previewWidth = els.canvasLocator.clientWidth;
+            const exportScaleFactor = canvas.width / previewWidth;
+
+            // Prepare elements for drawing (Images need to be loaded, Video elements can be used directly)
+            let mainEl = document.getElementById('previewMainMedia');
+            let bgEl;
+            
+            // For export static image, we grab the currently active background element
+            // If it's a video, drawImage will draw the current frame
+            if (state.useBlurBg) {
+                bgEl = mainEl; // Use main media for blur bg
+            } else if (state.bgUrl) {
+                bgEl = document.getElementById('bg-active-media');
+            }
+
+            renderCanvasFrame(ctx, canvas.width, canvas.height, exportScaleFactor, mainEl, bgEl);
 
             const link = document.createElement('a'); link.download = `LiveFrame_${Date.now()}.png`; link.href = canvas.toDataURL('image/png'); link.click();
             btn.innerHTML = originalText; btn.disabled = false;
         };
 
+        // --- Video Export ---
+        if (els.downloadVideoBtn) els.downloadVideoBtn.onclick = async () => {
+            if (!state.mainUrl) return;
+            const btn = els.downloadVideoBtn; const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> 录制中...'; btn.disabled = true;
+
+            const canvas = document.getElementById('exportCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Setup sizing
+            const exportBaseSize = 1080;
+            const canvasRatio = getRatioValue(state.aspectRatio, true);
+            canvas.width = exportBaseSize; canvas.height = exportBaseSize / canvasRatio;
+            const previewWidth = els.canvasLocator.clientWidth;
+            const exportScaleFactor = canvas.width / previewWidth;
+
+            // Determine Duration & Elements
+            let duration = 5; // default static
+            const mainEl = document.getElementById('previewMainMedia');
+            let bgEl = state.useBlurBg ? mainEl : document.getElementById('bg-active-media');
+            
+            const mainIsVideo = state.mainType === 'video';
+            const bgIsVideo = !state.useBlurBg && state.bgType === 'video';
+            
+            if (mainIsVideo || bgIsVideo) {
+                duration = Math.max(state.mainDuration || 0, state.bgDuration || 0);
+                if (duration === 0) duration = 5; // Fallback
+            }
+
+            // Prepare Video Elements for recording (Reset to 0)
+            if (mainIsVideo) { mainEl.currentTime = 0; await mainEl.play(); }
+            if (bgIsVideo) { bgEl.currentTime = 0; await bgEl.play(); }
+
+            // Start Recording
+            const stream = canvas.captureStream(30); // 30 FPS
+            const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+            const chunks = [];
+            
+            recorder.ondataavailable = e => chunks.push(e.data);
+            recorder.onstop = () => {
+                const blob = new Blob(chunks, { type: 'video/webm' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `LiveFrame_${Date.now()}.webm`;
+                a.click();
+                
+                // Reset UI
+                btn.innerHTML = originalText; btn.disabled = false;
+                if (mainIsVideo) { mainEl.loop = true; mainEl.play(); }
+                if (bgIsVideo) { bgEl.loop = true; bgEl.play(); }
+            };
+
+            recorder.start();
+
+            // Render Loop
+            const startTime = performance.now();
+            
+            function step() {
+                const elapsed = (performance.now() - startTime) / 1000;
+                
+                // Draw frame
+                ctx.fillStyle = '#1a1a1a'; 
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                renderCanvasFrame(ctx, canvas.width, canvas.height, exportScaleFactor, mainEl, bgEl);
+
+                if (elapsed < duration) {
+                    requestAnimationFrame(step);
+                } else {
+                    recorder.stop();
+                    // Stop playing videos temporarily
+                    if (mainIsVideo) mainEl.pause();
+                    if (bgIsVideo) bgEl.pause();
+                }
+            }
+            
+            requestAnimationFrame(step);
+        };
+
         render(); updateTransformUI();
+    });
     </script>
 </body>
 </html>
